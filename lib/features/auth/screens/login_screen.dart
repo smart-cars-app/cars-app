@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/theme_provider.dart';
+import '../../../core/widgets/brand_logo.dart';
 import '../../../data/repositories/mock_database.dart';
 import '../providers/auth_provider.dart';
 
@@ -275,7 +276,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                             const Padding(
                               padding: EdgeInsets.symmetric(horizontal: 6),
-                              child: _BrandWordmark(),
+                              child: BrandLogo(
+                                markSize: 44,
+                                vertical: true,
+                              ),
                             ),
                             Expanded(
                               child: Align(
@@ -668,57 +672,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           },
         ),
       ),
-    );
-  }
-}
-
-/// Minimal geometric brand emblem matching the reference app's iconic simplicity,
-/// tailored for our dealership brand ("النخبة للسيارات").
-class _BrandWordmark extends StatelessWidget {
-  const _BrandWordmark();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.appColors;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'النخبة',
-              style: textTheme.headlineSmall?.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w800,
-                height: 1.05,
-                letterSpacing: -0.3,
-              ),
-            ),
-            const SizedBox(width: 3),
-            Container(
-              width: 9,
-              height: 9,
-              margin: const EdgeInsets.only(top: 3),
-              decoration: BoxDecoration(
-                color: colors.primary,
-                shape: BoxShape.circle,
-              ),
-            ),
-          ],
-        ),
-        Text(
-          'للسيارات',
-          style: textTheme.labelSmall?.copyWith(
-            color: colors.textMuted,
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
     );
   }
 }

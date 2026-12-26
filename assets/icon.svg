@@ -1,4 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#ea580c"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">CA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#1B253A"/>
+      <stop offset="62%" stop-color="#0E1525"/>
+      <stop offset="100%" stop-color="#0B111E"/>
+    </radialGradient>
+    <radialGradient id="orangeAmbient" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#E85D1A" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#E85D1A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7B39"/>
+      <stop offset="52%" stop-color="#E85D1A"/>
+      <stop offset="100%" stop-color="#C94B10"/>
+    </linearGradient>
+    <linearGradient id="whiteSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E6EAF2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Midnight App Icon Background -->
+  <rect width="1024" height="1024" fill="url(#bgGlow)"/>
+  <rect width="1024" height="1024" fill="url(#orangeAmbient)"/>
+
+  <!-- 1. Outer 360° / Steering-Wheel Open Geometric Ring (White Arc) -->
+  <path
+    d="M 803 680
+       A 336 336 0 1 1 654 207"
+    fill="none"
+    stroke="url(#whiteSheen)"
+    stroke-width="44"
+    stroke-linecap="round"
+  />
+
+  <!-- 2. Kinetic Burnt-Orange 360° Motion Arc Segment -->
+  <path
+    d="M 736 262
+       A 336 336 0 0 1 841 584"
+    fill="none"
+    stroke="url(#orangeGrad)"
+    stroke-width="44"
+    stroke-linecap="round"
+  />
+
+  <!-- 3. Bold Modern Geometric Kufic Arabic Letter 'ن' (Noon) -->
+  <path
+    d="M 672 444
+       L 672 586
+       Q 672 652 606 652
+       L 418 652
+       Q 352 652 352 586
+       L 352 496"
+    fill="none"
+    stroke="url(#whiteSheen)"
+    stroke-width="68"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- 4. Signature Burnt-Orange Geometric Kufic Dot (نقطة حرف النون) -->
+  <rect
+    x="460"
+    y="376"
+    width="104"
+    height="104"
+    rx="24"
+    transform="rotate(45 512 428)"
+    fill="url(#orangeGrad)"
+  />
 </svg>

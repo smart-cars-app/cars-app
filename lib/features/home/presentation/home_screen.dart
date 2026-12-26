@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/theme_provider.dart';
+import '../../../core/widgets/brand_logo.dart';
 import '../../../core/widgets/auto_scroll_row.dart';
 import '../../../data/models/banner_model.dart';
 import '../../../data/models/brand_model.dart';
@@ -277,18 +278,9 @@ class _HomeHeaderSection extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: colors.primary,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: const Icon(
-                  Icons.directions_car_filled_rounded,
-                  color: Colors.white,
-                  size: 24,
-                ),
+              const BrandLogoMark(
+                size: 46,
+                forceDarkBadge: true,
               ),
               const SizedBox(width: 12),
               Expanded(
