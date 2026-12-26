@@ -117,7 +117,9 @@ class _Car360ViewerState extends State<Car360Viewer> {
     if (_dragAccumulator.abs() >= _dragSensitivityPx) {
       final steps = (_dragAccumulator / _dragSensitivityPx).truncate();
       _dragAccumulator -= steps * _dragSensitivityPx;
-      _stepFrame(steps);
+      // Invert index step so swiping right rotates the car to the right
+      // and swiping left rotates it to the left naturally.
+      _stepFrame(-steps);
     }
   }
 
