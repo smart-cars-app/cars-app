@@ -5,8 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
-/// Interactive 360° car viewer supporting horizontal drag rotation,
-/// auto-spin toggle, angle indicator, and graceful image fallbacks.
+/// Interactive 360° car turntable viewer supporting smooth horizontal drag
+/// rotation, frame pre-caching, auto-spin toggle, angle indicator, and
+/// graceful loading/error fallbacks.
 class Car360Viewer extends StatefulWidget {
   const Car360Viewer({
     super.key,
@@ -24,12 +25,13 @@ class Car360Viewer extends StatefulWidget {
 }
 
 class _Car360ViewerState extends State<Car360Viewer> {
-  static const double _dragSensitivityPx = 18.0;
-  static const Duration _autoRotateInterval = Duration(milliseconds: 240);
+  static const double _dragSensitivityPx = 10.0;
+  static const Duration _autoRotateInterval = Duration(milliseconds: 115);
 
   int _currentIndex = 0;
   double _dragAccumulator = 0;
   bool _isAutoRotating = false;
+  bool _didStartPrecache = false;
   Timer? _autoRotateTimer;
 
   int get _frameCount => widget.images.length;
@@ -37,6 +39,26 @@ class _Car360ViewerState extends State<Car360Viewer> {
   int get _currentDegrees {
     if (_frameCount <= 1) return 0;
     return ((_currentIndex / _frameCount) * 360).round() % 360;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_didStartPrecache && widget.images.isNotEmpty) {
+      _didStartPrecache = true;
+      _precacheFrames();
+    }
+  }
+
+  void _precacheFrames() {
+    for (final url in widget.images) {
+      if (!mounted) return;
+      precacheImage(
+        CachedNetworkImageProvider(url),
+        context,
+        onError: (_, _) {},
+      );
+    }
   }
 
   void _stepFrame(int delta) {
@@ -108,6 +130,7 @@ class _Car360ViewerState extends State<Car360Viewer> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.images.length != widget.images.length) {
       _currentIndex = 0;
+      _didStartPrecache = false;
     }
   }
 
@@ -121,6 +144,8 @@ class _Car360ViewerState extends State<Car360Viewer> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final hasImages = widget.images.isNotEmpty;
+    final progressValue =
+        _frameCount > 1 ? (_currentIndex + 1) / _frameCount : 1.0;
 
     return Container(
       height: widget.height,
@@ -144,6 +169,8 @@ class _Car360ViewerState extends State<Car360Viewer> {
                         fit: BoxFit.cover,
                         width: double.infinity,
                         height: widget.height,
+                        fadeInDuration: Duration.zero,
+                        fadeOutDuration: Duration.zero,
                         placeholder: (context, url) => _ViewerFallback(
                           brandName: widget.brandName,
                           showLoading: true,
@@ -170,7 +197,7 @@ class _Car360ViewerState extends State<Car360Viewer> {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      AppColors.charcoalDark.withValues(alpha: 0.45),
+                      AppColors.charcoalDark.withValues(alpha: 0.48),
                       Colors.transparent,
                       AppColors.charcoalDark.withValues(alpha: 0.72),
                     ],
@@ -273,7 +300,7 @@ class _Car360ViewerState extends State<Car360Viewer> {
             ),
           ),
 
-          // Bottom drag hint and frame progress bar.
+          // Bottom drag hint and smooth 360° orbit progress bar.
           Positioned(
             left: 16,
             right: 16,
@@ -306,23 +333,19 @@ class _Car360ViewerState extends State<Car360Viewer> {
                   ),
                   if (_frameCount > 1) ...[
                     const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(_frameCount, (index) {
-                        final isActive = index == _currentIndex;
-                        return AnimatedContainer(
-                          duration: const Duration(milliseconds: 160),
-                          margin: const EdgeInsets.symmetric(horizontal: 2.5),
-                          width: isActive ? 20 : 6,
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: isActive
-                                ? AppColors.primaryOrangeLight
-                                : Colors.white.withValues(alpha: 0.4),
-                            borderRadius: BorderRadius.circular(999),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(999),
+                      child: SizedBox(
+                        width: 180,
+                        height: 4,
+                        child: LinearProgressIndicator(
+                          value: progressValue,
+                          backgroundColor: Colors.white.withValues(alpha: 0.28),
+                          valueColor: const AlwaysStoppedAnimation<Color>(
+                            AppColors.primaryOrangeLight,
                           ),
-                        );
-                      }),
+                        ),
+                      ),
                     ),
                   ],
                 ],

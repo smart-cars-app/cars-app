@@ -8,41 +8,55 @@ abstract final class MockDatabase {
   static const String demoUserEmail = 'demo@nokhba-cars.sa';
   static const String demoUserPassword = '123456';
 
-  static const List<String> _sedanGallery360 = [
-    'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80',
+  /// 18 sequential watermark-free 360° studio frames (every 20°) of the exact
+  /// same luxury showroom vehicle for realistic, flicker-free 360° rotation.
+  static const List<String> _sedanShowroom360 = [
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-1.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-3.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-5.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-7.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-9.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-11.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-13.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-15.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-17.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-19.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-21.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-23.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-25.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-27.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-29.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-31.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-33.jpeg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-35.jpeg?w=800',
   ];
 
-  static const List<String> _luxuryGallery360 = [
-    'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1200&q=80',
+  /// 18 sequential watermark-free 360° frames (every 20°) of the exact same
+  /// 4x4 SUV for realistic full-orbit rotation.
+  static const List<String> _suvShowroom360 = [
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-1.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-3.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-5.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-7.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-9.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-11.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-13.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-15.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-17.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-19.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-21.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-23.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-25.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-27.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-29.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-31.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-33.jpg?w=800',
+    'https://scaleflex.cloudimg.io/v7/demo/suv-orange-car-360/orange-35.jpg?w=800',
   ];
 
-  static const List<String> _suvGallery360 = [
-    'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1568844293986-8d0400bd4745?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1551830820-330a71b99659?auto=format&fit=crop&w=1200&q=80',
-    'https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=1200&q=80',
-  ];
+  static const List<String> _sedanGallery360 = _sedanShowroom360;
+  static const List<String> _luxuryGallery360 = _sedanShowroom360;
+  static const List<String> _suvGallery360 = _suvShowroom360;
 
   /// Table: `users`
   static const List<Map<String, dynamic>> usersTable = [
@@ -224,7 +238,7 @@ abstract final class MockDatabase {
       'mileage': 0,
       'condition': 'جديدة',
       'main_image':
-          'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80',
+          'https://scaleflex.cloudimg.io/v7/demo/360-car/iris-1.jpeg?w=800',
       'images_360': _luxuryGallery360,
       'features': [
         'باقة AMG الرياضية الداخلية والخارجية',
