@@ -5,7 +5,7 @@
 /// zero UI or model changes.
 abstract final class MockDatabase {
   static const String demoUserPhone = '0554321987';
-  static const String demoUserEmail = 'demo@nokhba-cars.sa';
+  static const String demoUserEmail = 'demo@smart-cars.sa';
   static const String demoUserPassword = '123456';
 
   /// 18 sequential watermark-free 360° studio frames (every 20°) of the exact
@@ -72,7 +72,7 @@ abstract final class MockDatabase {
       'id': 'usr-sa-1002',
       'name': 'سارة القحطاني',
       'phone': '0501122334',
-      'email': 'sara@nokhba-cars.sa',
+      'email': 'sara@smart-cars.sa',
       'password': demoUserPassword,
       'is_guest': false,
     },
@@ -441,9 +441,9 @@ abstract final class MockDatabase {
     },
     {
       'id': 'banner-luxury-offers',
-      'title': 'عروض النخبة على السيارات الفاخرة',
+      'title': 'عروض سمارت على السيارات الفاخرة',
       'subtitle': 'لكزس ومرسيدس مع صيانة مجانية وتأمين شامل للسنة الأولى',
-      'badge_text': 'فئة النخبة',
+      'badge_text': 'فئة سمارت',
       'image_url':
           'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1400&q=80',
       'cta_text': 'استكشف العروض',

@@ -1,11 +1,11 @@
 {
-    "name": "النخبة للسيارات",
-    "short_name": "النخبة",
+    "name": "سمارت للسيارات",
+    "short_name": "سمارت",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0B111E",
     "theme_color": "#0B111E",
-    "description": "تطبيق النخبة للسيارات والتمويل في المملكة العربية السعودية",
+    "description": "تطبيق سمارت للسيارات والتمويل في المملكة العربية السعودية",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

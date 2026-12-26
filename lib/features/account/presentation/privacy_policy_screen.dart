@@ -68,7 +68,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'آخر تحديث: ديسمبر 2026 • تطبيق النخبة للسيارات والتمويل',
+                  'آخر تحديث: ديسمبر 2026 • تطبيق سمارت للسيارات والتمويل',
                   style: textTheme.bodySmall?.copyWith(
                     color: Colors.white.withValues(alpha: 0.86),
                   ),

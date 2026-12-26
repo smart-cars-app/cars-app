@@ -4,11 +4,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
-/// Official Alnokhba Cars ("النخبة للسيارات") geometric brand emblem.
+/// Official Smart Cars ("سمارت للسيارات") geometric brand emblem.
 ///
-/// Renders the exact same Arabic Kufic "ن" inside an open 360° / steering-wheel
-/// ring with the signature burnt-orange dot (`#E85D1A`) used for the app
-/// launcher icons across Android, iOS, and Web.
+/// Renders the exact same performance car tire (sculpted tread lugs, dual-tone
+/// sidewall, and alloy rim) framing a modern Arabic Kufic "س" (Seen) with the
+/// signature burnt-orange accent (`#E85D1A`) used for all app launcher icons.
 class BrandLogoMark extends StatelessWidget {
   const BrandLogoMark({
     super.key,
@@ -34,7 +34,7 @@ class BrandLogoMark extends StatelessWidget {
       painter: _BrandMarkPainter(
         strokeColor: primaryStrokeColor,
         accentColor: AppColors.primaryOrange,
-        accentLightColor: const Color(0xFFFF7B39),
+        accentLightColor: const Color(0xFFFF7D3B),
       ),
     );
 
@@ -65,9 +65,7 @@ class BrandLogoMark extends StatelessWidget {
               ),
         borderRadius: BorderRadius.circular(size * 0.28),
         border: Border.all(
-          color: useDarkBadge
-              ? AppColors.midnightBorder
-              : colors.border,
+          color: useDarkBadge ? AppColors.midnightBorder : colors.border,
           width: 1.2,
         ),
         boxShadow: [
@@ -78,13 +76,13 @@ class BrandLogoMark extends StatelessWidget {
           ),
         ],
       ),
-      padding: EdgeInsets.all(size * 0.1),
+      padding: EdgeInsets.all(size * 0.08),
       child: emblem,
     );
   }
 }
 
-/// Full Alnokhba brand lockup combining [BrandLogoMark] with the Arabic wordmark.
+/// Full Smart Cars brand lockup combining [BrandLogoMark] with the Arabic wordmark.
 class BrandLogo extends StatelessWidget {
   const BrandLogo({
     super.key,
@@ -108,7 +106,7 @@ class BrandLogo extends StatelessWidget {
           vertical ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
         Text(
-          'النخبة',
+          'سمارت',
           style: textTheme.titleLarge?.copyWith(
             color: colors.textPrimary,
             fontWeight: FontWeight.w800,
@@ -161,6 +159,25 @@ class _BrandMarkPainter extends CustomPainter {
   final Color accentColor;
   final Color accentLightColor;
 
+  static const List<double> _whiteTreadAnglesDeg = [
+    0,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200,
+    220,
+    240,
+    260,
+    280,
+    300,
+    320,
+    340,
+  ];
+
+  static const List<double> _orangeTreadAnglesDeg = [20, 40, 60, 80];
+
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
@@ -175,74 +192,125 @@ class _BrandMarkPainter extends CustomPainter {
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
       colors: [accentLightColor, accentColor],
-    ).createShader(const Rect.fromLTWH(160, 160, 704, 704));
+    ).createShader(const Rect.fromLTWH(200, 140, 660, 680));
 
-    // 1. Outer 360° / Steering-Wheel Open Geometric Ring (Primary Arc)
-    final outerRect = Rect.fromCircle(
-      center: const Offset(512, 512),
-      radius: 336,
+    final whiteFillPaint = Paint()..color = strokeColor;
+    final orangeFillPaint = Paint()..shader = accentShader;
+
+    // 1. Sculpted Performance Car Tire Tread Lugs (18 blocks every 20°)
+    final lugRect = RRect.fromLTRBR(
+      476,
+      118,
+      548,
+      158,
+      const Radius.circular(10),
     );
-    final ringPaint = Paint()
+    for (final deg in _whiteTreadAnglesDeg) {
+      canvas.save();
+      canvas.translate(512, 512);
+      canvas.rotate(deg * math.pi / 180);
+      canvas.translate(-512, -512);
+      canvas.drawRRect(lugRect, whiteFillPaint);
+      canvas.restore();
+    }
+    for (final deg in _orangeTreadAnglesDeg) {
+      canvas.save();
+      canvas.translate(512, 512);
+      canvas.rotate(deg * math.pi / 180);
+      canvas.translate(-512, -512);
+      canvas.drawRRect(lugRect, orangeFillPaint);
+      canvas.restore();
+    }
+
+    // 2. Thick Dual-Tone Car Tire Sidewall Ring
+    final tireRect = Rect.fromCircle(
+      center: const Offset(512, 512),
+      radius: 345,
+    );
+    final sidewallWhitePaint = Paint()
       ..color = strokeColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 50
+      ..strokeWidth = 52
       ..strokeCap = StrokeCap.round;
 
-    // Sweeps from 30° clockwise around bottom, left, and top (~245°)
+    // Sweeps from 7° (97° clockwise from top) around bottom, left & top to -87°
     canvas.drawArc(
-      outerRect,
-      30 * math.pi / 180,
-      265 * math.pi / 180,
+      tireRect,
+      7 * math.pi / 180,
+      266 * math.pi / 180,
       false,
-      ringPaint,
+      sidewallWhitePaint,
     );
 
-    // 2. Kinetic Burnt-Orange 360° Motion Arc Segment (Upper-Right)
-    final orangeArcPaint = Paint()
+    final sidewallOrangePaint = Paint()
       ..shader = accentShader
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 50
+      ..strokeWidth = 52
       ..strokeCap = StrokeCap.round;
 
+    // Upper-right performance tire segment (18° to 82° clockwise from top)
     canvas.drawArc(
-      outerRect,
-      -48 * math.pi / 180,
-      60 * math.pi / 180,
+      tireRect,
+      -72 * math.pi / 180,
+      64 * math.pi / 180,
       false,
-      orangeArcPaint,
+      sidewallOrangePaint,
     );
 
-    // 3. Bold Modern Geometric Kufic Arabic Letter 'ن' (Noon)
-    final kuficNoon = Path()
-      ..moveTo(672, 444)
-      ..lineTo(672, 586)
-      ..quadraticBezierTo(672, 652, 606, 652)
-      ..lineTo(418, 652)
-      ..quadraticBezierTo(352, 652, 352, 586)
-      ..lineTo(352, 496);
+    // 3. Inner Precision Alloy Rim Ring & Sport Caliper Accent
+    final rimRect = Rect.fromCircle(
+      center: const Offset(512, 512),
+      radius: 282,
+    );
+    canvas.drawCircle(
+      const Offset(512, 512),
+      282,
+      Paint()
+        ..color = strokeColor.withValues(alpha: 0.18)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 10,
+    );
+    canvas.drawArc(
+      rimRect,
+      -70 * math.pi / 180,
+      60 * math.pi / 180,
+      false,
+      Paint()
+        ..shader = accentShader
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 10
+        ..strokeCap = StrokeCap.round,
+    );
 
-    final noonPaint = Paint()
+    // 4. Bold Modern Geometric Arabic Kufic Letter 'س' (Seen for سمارت)
+    final kuficSeenPaint = Paint()
       ..color = strokeColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 72
+      ..strokeWidth = 52
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
 
-    canvas.drawPath(kuficNoon, noonPaint);
+    final seenMain = Path()
+      ..moveTo(704, 416)
+      ..lineTo(704, 508)
+      ..quadraticBezierTo(704, 540, 672, 540)
+      ..lineTo(508, 540)
+      ..lineTo(508, 584)
+      ..quadraticBezierTo(508, 652, 440, 652)
+      ..lineTo(384, 652)
+      ..quadraticBezierTo(316, 652, 316, 584)
+      ..lineTo(316, 498);
+    canvas.drawPath(seenMain, kuficSeenPaint);
 
-    // 4. Signature Burnt-Orange Geometric Kufic Diamond Dot (نقطة حرف النون)
-    canvas.save();
-    canvas.translate(512, 428);
-    canvas.rotate(math.pi / 4);
-    final dotRRect = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(-52, -52, 104, 104),
-      const Radius.circular(24),
-    );
+    // Middle & left teeth of 'س'
+    canvas.drawLine(const Offset(606, 416), const Offset(606, 536), kuficSeenPaint);
+    canvas.drawLine(const Offset(508, 416), const Offset(508, 540), kuficSeenPaint);
+
+    // 5. Signature Burnt-Orange Smart Speed Bar beneath the teeth
     canvas.drawRRect(
-      dotRRect,
-      Paint()..shader = accentShader,
+      RRect.fromLTRBR(578, 610, 730, 652, const Radius.circular(21)),
+      orangeFillPaint,
     );
-    canvas.restore();
 
     canvas.restore();
   }

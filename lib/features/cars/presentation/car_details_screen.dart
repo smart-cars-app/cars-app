@@ -25,7 +25,7 @@ class CarDetailsScreen extends ConsumerWidget {
 
   Future<void> _shareCar(BuildContext context, CarModel car) async {
     final shareText =
-        'شاهد هذه السيارة في النخبة للسيارات:\n'
+        'شاهد هذه السيارة في سمارت للسيارات:\n'
         '${car.name} (${car.modelYear})\n'
         'الماركة: ${car.brandName} | الوقود: ${car.fuelType} | الحالة: ${car.condition}\n'
         'السعر النقدي: ${formatSar(car.priceSar)}';

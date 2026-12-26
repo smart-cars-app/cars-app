@@ -100,7 +100,7 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                     title: 'البريد',
                     subtitle: 'الدعم الفني',
                     onTap: () => _showChannelFeedback(
-                      'البريد الرسمي للدعم: support@nokhba-cars.sa',
+                      'البريد الرسمي للدعم: support@smart-cars.sa',
                     ),
                   ),
                 ),

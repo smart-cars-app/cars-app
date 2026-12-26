@@ -168,7 +168,7 @@ void main() {
         expect(directionality.textDirection, TextDirection.rtl);
 
         // Verify reference-inspired Login screen elements in Dark Mode.
-        expect(find.text('النخبة'), findsOneWidget);
+        expect(find.text('سمارت'), findsOneWidget);
         expect(find.text('أهلاً بعودتك!'), findsOneWidget);
         expect(find.text('الدخول السريع'), findsOneWidget);
         expect(find.text('فتح حساب'), findsOneWidget);

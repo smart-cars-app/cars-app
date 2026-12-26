@@ -180,7 +180,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'خدمة عملاء النخبة للسيارات',
+                  'خدمة عملاء سمارت للسيارات',
                   style: textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -201,7 +201,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ListTile(
                   leading: Icon(Icons.email_outlined, color: colors.primary),
                   title: const Text('البريد الإلكتروني'),
-                  subtitle: const Text('support@nokhba-cars.sa'),
+                  subtitle: const Text('support@smart-cars.sa'),
                   onTap: () => Navigator.of(sheetContext).pop(),
                 ),
               ],

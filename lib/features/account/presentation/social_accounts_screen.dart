@@ -9,7 +9,7 @@ class SocialAccountsScreen extends StatelessWidget {
     _SocialChannel(
       platform: 'Instagram',
       arabicName: 'إنستغرام',
-      handle: '@nokhba_cars_sa',
+      handle: '@smart_cars_sa',
       description: 'صور يومية وتغطيات حية لأحدث وصولات 2026',
       icon: Icons.camera_alt_rounded,
       color: Color(0xFFE1306C),
@@ -17,7 +17,7 @@ class SocialAccountsScreen extends StatelessWidget {
     _SocialChannel(
       platform: 'X / Twitter',
       arabicName: 'إكس (تويتر)',
-      handle: '@NokhbaCarsSA',
+      handle: '@SmartCarsSA',
       description: 'أخبار المعرض، عروض التمويل وخدمة العملاء السريعة',
       icon: Icons.alternate_email_rounded,
       color: Color(0xFFE85D1A),
@@ -25,7 +25,7 @@ class SocialAccountsScreen extends StatelessWidget {
     _SocialChannel(
       platform: 'Snapchat',
       arabicName: 'سناب شات',
-      handle: 'nokhba.cars',
+      handle: 'smart.cars',
       description: 'تغطيات مباشرة من صالات العرض في الرياض وجدة والدمام',
       icon: Icons.bolt_rounded,
       color: Color(0xFFF59E0B),
@@ -33,7 +33,7 @@ class SocialAccountsScreen extends StatelessWidget {
     _SocialChannel(
       platform: 'TikTok',
       arabicName: 'تيك توك',
-      handle: '@nokhba.cars.sa',
+      handle: '@smart.cars.sa',
       description: 'مراجعات سريعة وتجارب قيادة قصيرة لأشهر الموديلات',
       icon: Icons.music_note_rounded,
       color: Color(0xFF06B6D4),
@@ -41,7 +41,7 @@ class SocialAccountsScreen extends StatelessWidget {
     _SocialChannel(
       platform: 'Facebook',
       arabicName: 'فيسبوك',
-      handle: 'NokhbaCarsKSA',
+      handle: 'SmartCarsKSA',
       description: 'عروض المواسم وبرامج التقسيط مع البنوك السعودية',
       icon: Icons.public_rounded,
       color: Color(0xFF1877F2),
